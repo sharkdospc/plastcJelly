@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlastCJelly - Plástico Comestível e Biodegradável</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2E8B57;
+            --secondary: #8FBC8F;
+            --accent: #FF7F50;
+            --light: #F5FFFA;
+            --dark: #1A3C2D;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: linear-gradient(rgba(46, 139, 87, 0.8), rgba(46, 139, 87, 0.8)), url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #ff6b38;
+            transform: translateY(-3px);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .about-content, .process-content, .environment-content, .why-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .about-text, .process-text, .environment-text, .why-text {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .about-image, .process-image, .environment-image, .why-image {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .about-image img, .process-image img, .environment-image img, .why-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .step {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>PlastCJelly</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#about">Sobre</a></li>
+                        <li><a href="#process">Como Fizemos</a></li>
+                        <li><a href="#environment">Meio Ambiente</a></li>
+                        <li><a href="#why">Por Que?</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Plástico Comestível: O Futuro da Embalagem</h1>
+            <p>Uma solução inovadora e sustentável para reduzir a poluição por plásticos e preservar nosso planeta para as futuras gerações.</p>
+            <a href="#about" class="btn">Saiba Mais</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>O que é Plástico Comestível?</h2>
+                <p>Conheça nossa revolucionária alternativa ao plástico convencional</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>O plástico comestível é uma inovação revolucionária desenvolvida pela PlastCJelly que tem como objetivo combater a poluição plástica de forma eficiente e sustentável.</p>
+                    <p>Feito a partir de matérias-primas naturais e biodegradáveis, nosso plástico é seguro para consumo humano e animal, além de se decompor rapidamente no meio ambiente.</p>
+                    <p>Diferente dos plásticos convencionais que levam centenas de anos para se decompor, nossa solução some em questão de semanas, sem deixar resíduos tóxicos.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1550147760-44c9966d6bc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Embalagens sustentáveis">
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Comestível</h3>
+                    <p>Seguro para consumo humano e animal, feito com ingredientes naturais.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-recycle"></i>
+                    <h3>Biodegradável</h3>
+                    <p>Decompõe-se naturalmente em semanas, não em séculos.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-flask"></i>
+                    <h3>Inovador</h3>
+                    <p>Tecnologia de ponta para criar soluções sustentáveis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" style="background-color: #F5FFFA;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Como Fizemos</h2>
+                <p>Conheça o processo de desenvolvimento do nosso plástico comestível</p>
+            </div>
+            <div class="process-content">
+                <div class="process-text">
+                    <p>Nosso processo de desenvolvimento começou com extensa pesquisa sobre materiais naturais que poderiam substituir o plástico convencional.</p>
+                    <p>Utilizamos algas marinhas, amido de milho e outros polímeros naturais para criar uma fórmula exclusiva que é ao mesmo tempo resistente, flexível e completamente biodegradável.</p>
+                    <p>Após meses de testes em laboratório, conseguimos desenvolver um material que atende às necessidades de embalagem, mas com impacto ambiental drasticamente reduzido.</p>
+                </div>
+                <div class="process-image">
+                    <img src="https://images.unsplash.com/photo-1581094288338-231b058b38b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Processo de fabricação">
+                </div>
+            </div>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Pesquisa</h3>
+                    <p>Estudo de materiais naturais e suas propriedades</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Desenvolvimento</h3>
+                    <p>Criação de formulações e testes em laboratório</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Produção</h3>
+                    <p>Fabricacao em escala industrial com qualidade</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Environment Section -->
+    <section id="environment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Impacto Ambiental</h2>
+                <p>Como nosso plástico comestível ajuda o meio ambiente</p>
+            </div>
+            <div class="environment-content">
+                <div class="environment-text">
+                    <p>A poluição por plásticos é um dos maiores desafios ambientais do nosso tempo. Anualmente, milhões de toneladas de plástico chegam aos oceanos, causando danos irreparáveis à vida marinha.</p>
+                    <p>Nosso plástico comestível oferece uma solução real para este problema. Por ser feito de materiais naturais, ele se decompõe rapidamente, não libera toxinas e pode até servir como alimento para a vida marinha.</p>
+                    <p>Além disso, o processo de produção consome menos energia e emite menos gases de efeito estufa comparado ao plástico convencional.</p>
+                </div>
+                <div class="environment-image">
+                    <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Impacto ambiental positivo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Section -->
+    <section id="why" style="background-color: #F5FFFA;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Por Que Escolhemos o Plástico?</h2>
+                <p>Entenda nossa motivação para trabalhar com este projeto</p>
+            </div>
+            <div class="why-content">
+                <div class="why-text">
+                    <p>Escolhemos focar no plástico porque reconhecemos a magnitude do problema que ele representa para o planeta. Apesar de sua utilidade, o plástico convencional se tornou uma das maiores ameaças ao meio ambiente.</p>
+                    <p>Nossa equipe acredita que a solução não está em abolir completamente o plástico, mas sim em reinventá-lo. Queremos oferecer uma alternativa que mantenha as vantagens do plástico tradicional, mas elimine seus impactos negativos.</p>
+                    <p>Com o plástico comestível, pretendemos fechar o ciclo de vida do produto, criando uma economia circular onde nada é desperdiçado e tudo retorna à natureza de forma segura.</p>
+                </div>
+                <div class="why-image">
+                    <img src="https://images.unsplash.com/photo-1587334274527-ba54f0b5a357?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Equipe PlastCJelly">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PlastCJelly</h3>
+                    <p>Inovando para um futuro sustentável</p>
+                    <p>Desenvolvendo soluções que unem tecnologia e preservação ambiental</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-envelope"></i> contato@plastcjelly.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Santa Catarina - Joinville, Brasil</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Redes Sociais</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 PlastCJelly - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
